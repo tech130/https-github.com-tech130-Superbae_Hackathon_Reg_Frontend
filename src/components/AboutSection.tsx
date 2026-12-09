@@ -39,8 +39,8 @@ export function AboutSection() {
     {
       num: '03',
       icon: <CreditCard size={20} color="#4f46e5" />,
-      title: 'Pay ₹99 via Razorpay',
-      desc: 'Complete verified ₹99 registration fee payment online.',
+      title: 'Pay securely online',
+      desc: 'Complete your registration payment through Razorpay.',
     },
     {
       num: '04',
@@ -64,7 +64,7 @@ export function AboutSection() {
           </p>
         </div>
 
-        <Row gutter={[24, 24]}>
+        <Row gutter={[24, 24]} align="stretch">
           {pillars.map((item) => (
             <Col xs={24} md={8} key={item.title}>
               <div
@@ -95,8 +95,7 @@ export function AboutSection() {
             marginTop: 56,
             padding: 32,
             borderRadius: 22,
-            background: '#f1f5f9',
-            border: '1px solid #e2e8f0',
+          
           }}
         >
           <div style={{ textAlign: 'center', marginBottom: 28 }}>

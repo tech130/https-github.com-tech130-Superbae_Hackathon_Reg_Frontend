@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 export function Footer() {
   return (
     <footer
@@ -23,11 +21,12 @@ export function Footer() {
         >
           <div style={{ maxWidth: 400 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-              <div className="sb-brand-mark" style={{ width: 36, height: 36, fontSize: 16 }}>
-                SB
-              </div>
-              <span className="font-display" style={{ color: '#ffffff', fontWeight: 800, fontSize: 18 }}>
-                SuperBae Creative Hackathon
+              <span className="sb-logo-glass">
+              <img
+                src="/images/logo.png"
+                alt="SuperBae logo"
+                className="sb-footer-logo"
+              />
               </span>
             </div>
             <p style={{ fontSize: 14, lineHeight: 1.65, margin: 0 }}>
@@ -51,7 +50,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div>
+            {/* <div>
               <div style={{ color: '#ffffff', fontWeight: 700, fontSize: 14, marginBottom: 12 }}>
                 Portals
               </div>
@@ -63,7 +62,7 @@ export function Footer() {
                   Admin Dashboard Login
                 </Link>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -79,8 +78,8 @@ export function Footer() {
             color: 'rgba(255,255,255,0.5)',
           }}
         >
-          <span>© {new Date().getFullYear()} SuperBae Creative Hackathon. All rights reserved.</span>
-          <span>Registration Fee: ₹99 &bull; Cash Prize: ₹5,000 &bull; Certificates for All</span>
+          <span>© {new Date().getFullYear()} SuperBae. All rights reserved.</span>
+          <span>Cash Prize: ₹5,000 &bull; Certificates for All</span>
         </div>
       </div>
     </footer>

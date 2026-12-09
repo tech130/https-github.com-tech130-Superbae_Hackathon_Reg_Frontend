@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { HackathonCategory } from '../types';
-import { Navbar } from '../components/Navbar';
 import { HeroSection } from '../components/HeroSection';
 import { AboutSection } from '../components/AboutSection';
 import { CategoriesSection } from '../components/CategoriesSection';
@@ -14,7 +13,6 @@ export function LandingPage() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Navbar />
       <main style={{ flex: 1 }}>
         <HeroSection />
         <AboutSection />

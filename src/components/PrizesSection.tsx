@@ -1,5 +1,5 @@
 import { Button, Col, Row } from 'antd';
-import { Award, BadgeCheck, Sparkles, Trophy } from 'lucide-react';
+import { BadgeCheck, Sparkles, Trophy } from 'lucide-react';
 
 export function PrizesSection() {
   return (
@@ -123,7 +123,7 @@ export function PrizesSection() {
                 </div>
               </Col>
 
-              <Col xs={24}>
+              {/* <Col xs={24}>
                 <div
                   style={{
                     background: 'rgba(255,255,255,0.04)',
@@ -141,7 +141,7 @@ export function PrizesSection() {
                     <Award size={28} color="#fbbf24" />
                     <div>
                       <div className="font-display" style={{ fontWeight: 700, fontSize: 16, color: '#ffffff' }}>
-                        Simple &amp; Accessible Entry: Just ₹99
+                        Simple &amp; Accessible Online Entry
                       </div>
                       <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.7)' }}>
                         Secured via Razorpay with instant Registration ID &amp; automated email receipt.
@@ -149,7 +149,7 @@ export function PrizesSection() {
                     </div>
                   </div>
                 </div>
-              </Col>
+              </Col> */}
             </Row>
           </Col>
         </Row>

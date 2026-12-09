@@ -95,7 +95,7 @@ export function SponsorsSection() {
           {SPONSORS.map((sponsor) => (
             <a
               key={sponsor.name}
-              href={sponsor.url}
+           
               target="_blank"
               rel="noopener noreferrer"
               className="sb-sponsor-logo-link"

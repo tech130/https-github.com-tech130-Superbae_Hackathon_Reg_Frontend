@@ -234,13 +234,23 @@ export function RegistrationSection({ selectedCategory }: RegistrationSectionPro
             Submit Your Work &amp; Complete Registration
           </h2>
           <p style={{ color: '#475569', fontSize: 16, lineHeight: 1.7, margin: 0 }}>
-            Complete the form below, upload your creative submission, and pay ₹99 per participant
-            via SuperBae&apos;s official Razorpay payment page.
+            Complete the form below and upload your creative submission. You&apos;ll continue to
+            SuperBae&apos;s official Razorpay payment page to finish registration.
           </p>
         </div>
 
-        <div className="sb-reg-wrapper" style={{ maxWidth: 820, margin: '0 auto' }}>
-          <div style={{ padding: '36px 32px' }}>
+        <div className="sb-reg-wrapper">
+          <Row align="stretch">
+            <Col xs={24} lg={10} className="sb-reg-poster-column">
+              <div className="sb-reg-poster">
+                <img
+                  src="/images/A4%20size%20poster.png"
+                  alt="SuperBae Creative Hackathon participation poster"
+                />
+              </div>
+            </Col>
+            <Col xs={24} lg={14}>
+              <div className="sb-reg-form">
             {errorBanner && (
               <Alert
                 type="error"
@@ -445,16 +455,6 @@ export function RegistrationSection({ selectedCategory }: RegistrationSectionPro
                   gap: 16,
                 }}
               >
-                <div>
-                  <div style={{ fontSize: 12.5, color: '#64748b' }}>Registration Fee</div>
-                  <div className="font-display" style={{ fontSize: 24, fontWeight: 800, color: '#0f172a' }}>
-                    ₹{config?.registration_fee_inr || 99}{' '}
-                    <span style={{ fontSize: 13, fontWeight: 500, color: '#64748b' }}>
-                      per participant
-                    </span>
-                  </div>
-                </div>
-
                 <Button
                   type="primary"
                   htmlType="submit"
@@ -480,7 +480,9 @@ export function RegistrationSection({ selectedCategory }: RegistrationSectionPro
                 </Button>
               </div>
             </Form>
-          </div>
+              </div>
+            </Col>
+          </Row>
         </div>
       </div>
     </section>
