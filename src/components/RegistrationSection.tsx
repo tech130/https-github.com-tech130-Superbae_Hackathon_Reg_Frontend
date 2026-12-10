@@ -27,7 +27,7 @@ export function RegistrationSection({ selectedCategory }: RegistrationSectionPro
             <Col xs={24} lg={10} className="sb-reg-poster-column">
               <div className="sb-reg-poster">
                 <img
-                  src="/images/A4%20size%20poster.png"
+                  src="/images/hero-poster.png"
                   alt="SuperBae Creative Hackathon participation poster"
                 />
               </div>
