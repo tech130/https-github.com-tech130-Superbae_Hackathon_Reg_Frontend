@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   Alert,
@@ -7,6 +7,7 @@ import {
   Divider,
   Input,
   Space,
+  Spin,
   Tag,
   Typography,
   message,
@@ -18,8 +19,10 @@ import {
   CloseCircleOutlined,
   CreditCardOutlined,
   FileOutlined,
+  LoadingOutlined,
   ReloadOutlined,
   SearchOutlined,
+  WhatsAppOutlined,
 } from '@ant-design/icons';
 import {
   fetchRegistrationStatus,
@@ -67,18 +70,32 @@ export function StatusPage() {
   const [retryingPayment, setRetryingPayment] = useState(false);
   const [error, setError] = useState('');
   const [registration, setRegistration] = useState<RegistrationPublic | null>(null);
+  const inFlightLookupRef = useRef<string | null>(null);
+  const pollAttemptsRef = useRef(0);
+  const emailPollAttemptsRef = useRef(0);
 
   const returnedFromRazorpay = Boolean(
     searchParams.get('razorpay_payment_id') || searchParams.get('razorpay_payment_link_id')
   );
 
-  const handleLookup = useCallback(async (targetId: string) => {
+  const handleLookup = useCallback(async (targetId: string, silent = false) => {
     const cleaned = targetId.trim().toUpperCase();
     if (!cleaned) return;
-    setLoading(true);
-    setError('');
+    if (inFlightLookupRef.current === cleaned) return;
+    inFlightLookupRef.current = cleaned;
+    if (!silent) {
+      setLoading(true);
+      setError('');
+    }
     try {
-      const data = await fetchRegistrationStatus(cleaned);
+      const data = await fetchRegistrationStatus(cleaned, true);
+      if (data.registration_status === 'CONFIRMED' && !data.confirmation_email_sent) {
+        if (silent) {
+          emailPollAttemptsRef.current += 1;
+        }
+      } else {
+        emailPollAttemptsRef.current = 0;
+      }
       setRegistration(data);
       const bestRef = data.registration_id || data.checkout_reference;
       localStorage.setItem(LAST_REG_STORAGE_KEY, bestRef);
@@ -86,18 +103,68 @@ export function StatusPage() {
         setQueryId(data.registration_id);
       }
     } catch (err: any) {
-      setRegistration(null);
-      setError(err?.response?.data?.detail || 'Registration ID not found.');
+      if (!silent) {
+        setRegistration(null);
+        setError(err?.response?.data?.detail || 'Registration ID not found.');
+      }
     } finally {
-      setLoading(false);
+      inFlightLookupRef.current = null;
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     if (initialId) {
+      pollAttemptsRef.current = 0;
+      emailPollAttemptsRef.current = 0;
       handleLookup(initialId);
     }
   }, [initialId, handleLookup]);
+
+  const hasFailedUpload = Boolean(
+    registration?.submissions?.some((s) => s.upload_status === 'FAILED')
+  );
+
+  const isWaitingForEmail = Boolean(
+    registration?.registration_status === 'CONFIRMED' &&
+      !registration.confirmation_email_sent &&
+      emailPollAttemptsRef.current < 6
+  );
+
+  const showProcessingLoader = Boolean(
+    (loading && !registration) ||
+      (registration?.registration_status === 'PAYMENT_VERIFIED_UPLOAD_PENDING' && !hasFailedUpload) ||
+      (returnedFromRazorpay &&
+        registration?.registration_status === 'PENDING_PAYMENT' &&
+        pollAttemptsRef.current < 8) ||
+      (registration?.registration_status === 'CONFIRMED' &&
+        !registration.confirmation_email_sent &&
+        emailPollAttemptsRef.current < 4)
+  );
+
+  useEffect(() => {
+    if (!registration) return;
+    const isProcessingUpload =
+      registration.registration_status === 'PAYMENT_VERIFIED_UPLOAD_PENDING' && !hasFailedUpload;
+    const isWaitingWebhook =
+      returnedFromRazorpay &&
+      registration.registration_status === 'PENDING_PAYMENT' &&
+      pollAttemptsRef.current < 8;
+
+    if (!isProcessingUpload && !isWaitingWebhook && !isWaitingForEmail) return;
+    if (pollAttemptsRef.current >= 30) return;
+
+    const ref = registration.registration_id || registration.checkout_reference;
+    const delayMs = isWaitingForEmail ? 1500 : 2000;
+    const timer = window.setTimeout(() => {
+      pollAttemptsRef.current += 1;
+      handleLookup(ref, true);
+    }, delayMs);
+
+    return () => window.clearTimeout(timer);
+  }, [registration, hasFailedUpload, returnedFromRazorpay, isWaitingForEmail, handleLookup]);
 
   const handleRetryPayment = async () => {
     if (!registration) return;
@@ -236,6 +303,8 @@ export function StatusPage() {
           label: 'Confirmation Email',
           value: registration.confirmation_email_sent ? (
             <Tag color="success" style={{ margin: 0 }}>Sent</Tag>
+          ) : isWaitingForEmail ? (
+            <Tag color="processing" style={{ margin: 0 }}>Sending...</Tag>
           ) : (
             <Text type="secondary">Not sent yet</Text>
           ),
@@ -287,26 +356,48 @@ export function StatusPage() {
             </Button>
           </Space.Compact>
 
-          {returnedFromRazorpay && registration?.registration_status !== 'CONFIRMED' && (
-            <Alert
-              type="info"
-              showIcon
-              message="Returned from Razorpay"
-              description="Final registration confirmation is granted only after backend verification of your payment and submission upload. Click Refresh below if your status is still updating."
-              style={{ marginBottom: 16 }}
-            />
-          )}
+          {returnedFromRazorpay &&
+            !showProcessingLoader &&
+            registration?.registration_status !== 'CONFIRMED' && (
+              <Alert
+                type="info"
+                showIcon
+                message="Returned from Razorpay"
+                description="Final registration confirmation is granted only after backend verification of your payment and submission. Click Refresh below if your status is still updating."
+                style={{ marginBottom: 16 }}
+              />
+            )}
 
           {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 20 }} />}
 
-          {registration && statusMeta && (
-            <div>
-              <Alert
-                type={statusMeta.type}
-                showIcon
-                message={statusMeta.text}
-                style={{ marginBottom: 20, borderRadius: 12 }}
-              />
+          {showProcessingLoader ? (
+            <div
+              style={{
+                padding: '36px 24px',
+                borderRadius: 14,
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                textAlign: 'center',
+              }}
+            >
+              <Spin indicator={<LoadingOutlined style={{ fontSize: 32, color: '#4f46e5' }} spin />} />
+              <div style={{ marginTop: 16, fontWeight: 700, fontSize: 16, color: '#0f172a' }}>
+                Confirming your registration...
+              </div>
+              <Text type="secondary" style={{ fontSize: 13.5, display: 'block', marginTop: 6 }}>
+                Please wait a few seconds while we verify your payment and complete your registration.
+              </Text>
+            </div>
+          ) : (
+            registration &&
+            statusMeta && (
+              <div>
+                <Alert
+                  type={statusMeta.type}
+                  showIcon
+                  message={statusMeta.text}
+                  style={{ marginBottom: 20, borderRadius: 12 }}
+                />
 
               {/* Header Row */}
               <div
@@ -436,6 +527,65 @@ export function StatusPage() {
                 </div>
               )}
 
+              {registration.registration_status === 'CONFIRMED' &&
+                registration.whatsapp_group_url && (
+                  <div
+                    style={{
+                      marginTop: 20,
+                      padding: '20px 22px',
+                      borderRadius: 14,
+                      background: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%)',
+                      border: '1px solid #a7f3d0',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 16,
+                    }}
+                  >
+                    <div style={{ flex: '1 1 260px' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          fontWeight: 700,
+                          fontSize: 15.5,
+                          color: '#065f46',
+                          marginBottom: 4,
+                        }}
+                      >
+                        <WhatsAppOutlined style={{ fontSize: 18, color: '#16a34a' }} />
+                        <span>Join the Official Creative Hackathon WhatsApp Group</span>
+                      </div>
+                      <Text style={{ fontSize: 13.5, color: '#047857' }}>
+                        Connect with the organisers and participants for official updates, timelines, and winner announcements.
+                      </Text>
+                    </div>
+
+                    <a
+                      href={registration.whatsapp_group_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button
+                        type="primary"
+                        size="large"
+                        shape="round"
+                        icon={<WhatsAppOutlined />}
+                        style={{
+                          background: '#16a34a',
+                          borderColor: '#16a34a',
+                          fontWeight: 700,
+                          boxShadow: '0 8px 18px rgba(22, 163, 74, 0.25)',
+                        }}
+                      >
+                        Join WhatsApp Group
+                      </Button>
+                    </a>
+                  </div>
+                )}
+
               {(registration.registration_status === 'PENDING_PAYMENT' ||
                 registration.registration_status === 'PAYMENT_FAILED') && (
                 <>
@@ -458,6 +608,7 @@ export function StatusPage() {
                 </>
               )}
             </div>
+          )
           )}
         </Card>
       </div>

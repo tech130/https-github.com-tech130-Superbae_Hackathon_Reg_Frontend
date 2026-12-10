@@ -206,7 +206,9 @@ export function RegistrationSection({ selectedCategory }: RegistrationSectionPro
     } catch (err: any) {
       const respData = err?.response?.data;
       let errMsg = !err?.response
-        ? 'Cannot connect to the backend server. Please make sure Django (manage.py runserver) is running on port 8000.'
+        ? import.meta.env.DEV
+          ? 'Cannot connect to the backend server. Please make sure Django (manage.py runserver) is running on port 8000.'
+          : 'Unable to reach the registration server right now. Please wait a few seconds and try again.'
         : 'Unable to submit registration. Please verify your details.';
       if (typeof respData?.detail === 'string') {
         errMsg = respData.detail;

@@ -521,7 +521,14 @@ export function AdminDashboardPage() {
           <Card
             bordered={false}
             style={{ borderRadius: 16 }}
-            title="Participant Registrations"
+            title={
+              <Space size={10}>
+                <span>Participant Registrations</span>
+                <Tag color="green" style={{ margin: 0, fontWeight: 600 }}>
+                  Successful Payments Only
+                </Tag>
+              </Space>
+            }
             extra={
               <Space wrap>
                 <Button icon={<ReloadOutlined />} onClick={loadDashboardData}>

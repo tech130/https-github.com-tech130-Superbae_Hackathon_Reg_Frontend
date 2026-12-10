@@ -75,6 +75,7 @@ export interface RegistrationPublic {
   registration_date: string;
   submissions: SubmissionPublic[];
   latest_payment: PaymentPublic | null;
+  whatsapp_group_url?: string | null;
 }
 
 export interface PaymentSessionPayload {

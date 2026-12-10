@@ -105,10 +105,14 @@ export async function reportPaymentFailure(payload: {
 }
 
 export async function fetchRegistrationStatus(
-  registrationId: string
+  registrationId: string,
+  asyncFinalize = false
 ): Promise<RegistrationPublic> {
   const { data } = await publicApi.get<RegistrationPublic>(
-    `/registrations/${encodeURIComponent(registrationId)}/status/`
+    `/registrations/${encodeURIComponent(registrationId)}/status/`,
+    {
+      params: asyncFinalize ? { async: '1' } : undefined,
+    }
   );
   return data;
 }
