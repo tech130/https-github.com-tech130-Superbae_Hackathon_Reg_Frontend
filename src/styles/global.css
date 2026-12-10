@@ -72,7 +72,15 @@ h1, h2, h3, h4, .font-display {
   width: 76px;
   height: 76px;
   object-fit: contain;
-  border-radius: 50%;
+  /* border-radius: 50%; */
+  transition: filter 0.2s ease;
+}
+
+/* The header is transparent over the dark hero, so the logo artwork is white. Once the page is
+   scrolled the header turns near-white, and white on white is invisible: the mark is pure white,
+   so brightness(0) renders it solid black. No second asset to keep in step. */
+.sb-navbar-scrolled .sb-brand-logo {
+  filter: brightness(0);
 }
 
 .sb-logo-glass {
@@ -94,10 +102,10 @@ h1, h2, h3, h4, .font-display {
 
 .sb-footer-logo {
   display: block;
-  width: 76px;
-  height: 76px;
+  width: 84px;
+  height: auto;
   object-fit: contain;
-  border-radius: 50%;
+  /* no border-radius: the mark is not a circle, and the rounding cropped its edges */
 }
 
 .sb-register-link {
@@ -317,13 +325,17 @@ h1, h2, h3, h4, .font-display {
 }
 
 .sb-sponsors-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 28px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-items: center;
-  max-width: 920px;
+  justify-content: center;
+  gap: 30px 30px;
+  max-width: 1120px;
   margin: 0 auto;
+}
+
+.sb-sponsors-grid > * {
+  flex: 0 1 auto;
 }
 
 .sb-sponsor-logo-link {
@@ -331,7 +343,7 @@ h1, h2, h3, h4, .font-display {
   align-items: center;
   justify-content: center;
   min-height: 68px;
-  padding: 8px 16px;
+  padding: 8px 10px;
   text-decoration: none;
   opacity: 0.92;
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -359,8 +371,7 @@ h1, h2, h3, h4, .font-display {
     justify-self: center;
   }
   .sb-sponsors-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
+    gap: 28px 32px;
   }
 }
 
@@ -376,8 +387,7 @@ h1, h2, h3, h4, .font-display {
     width: 100%;
   }
   .sb-sponsors-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 16px;
+    gap: 24px 24px;
   }
 }
 
@@ -477,5 +487,139 @@ h1, h2, h3, h4, .font-display {
   }
   .sb-reg-poster {
     padding: 14px;
+  }
+}
+
+/* The whole category card opens its details, so it has to look and behave like a control. */
+.sb-category-card-clickable {
+  cursor: pointer;
+}
+
+.sb-category-card-clickable:focus-visible {
+  outline: 2px solid var(--sb-primary);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- Prizes */
+
+.sb-prize-side-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 28px;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.sb-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.sb-footer-brand {
+  max-width: 400px;
+}
+
+.sb-footer-links {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.sb-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------------------------------------------------------------- Registration */
+
+.sb-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.sb-submit-button {
+  padding: 0 32px;
+  font-size: 15.5px;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------- Phones */
+
+@media (max-width: 575px) {
+  /* 36px of padding on a 390px screen left barely 270px for the content */
+  .sb-prize-featured {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .sb-prize-side-card {
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  /* a thumb-sized target rather than a button floating against one edge */
+  .sb-prize-cta .ant-btn,
+  .sb-prize-cta a {
+    display: block;
+    width: 100%;
+  }
+
+  .sb-submit-row {
+    justify-content: center;
+  }
+
+  /* the label is long; full width keeps it on one line and centred */
+  .sb-submit-button {
+    width: 100%;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+
+  .sb-footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .sb-footer-brand {
+    max-width: 100%;
+  }
+
+  .sb-footer-brand > div:first-child {
+    justify-content: center;
+  }
+
+  .sb-footer-links {
+    width: 100%;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .sb-footer-links > div {
+    text-align: center;
+  }
+
+  .sb-footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
   }
 }

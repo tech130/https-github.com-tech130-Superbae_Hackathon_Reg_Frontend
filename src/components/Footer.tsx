@@ -9,21 +9,12 @@ export function Footer() {
       }}
     >
       <div className="sb-container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            gap: 32,
-            marginBottom: 32,
-          }}
-        >
-          <div style={{ maxWidth: 400 }}>
+        <div className="sb-footer-top">
+          <div className="sb-footer-brand">
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <span className="sb-logo-glass">
               <img
-                src="/images/logo.png"
+                src="/images/header-logo.png"
                 alt="SuperBae logo"
                 className="sb-footer-logo"
               />
@@ -35,7 +26,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap' }}>
+          <div className="sb-footer-links">
             <div>
               <div style={{ color: '#ffffff', fontWeight: 700, fontSize: 14, marginBottom: 12 }}>
                 Hackathon
@@ -66,18 +57,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div
-          style={{
-            borderTop: '1px solid rgba(255,255,255,0.08)',
-            paddingTop: 20,
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            gap: 12,
-            fontSize: 12.5,
-            color: 'rgba(255,255,255,0.5)',
-          }}
-        >
+        <div className="sb-footer-bottom">
           <span>© {new Date().getFullYear()} SuperBae. All rights reserved.</span>
           <span>Cash Prize: ₹5,000 &bull; Certificates for All</span>
         </div>

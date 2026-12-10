@@ -17,7 +17,7 @@ export function Navbar() {
       <div className="sb-container sb-nav-inner">
         <a href="#home" className="sb-brand">
           <span className="sb-logo-glass">
-            <img src="/images/logo.png" alt="SuperBae Creative Hackathon" className="sb-brand-logo" />
+            <img src="/images/header-logo.png" alt="SuperBae Creative Hackathon" className="sb-brand-logo" width={121} height={63} />
           </span>
         </a>
 

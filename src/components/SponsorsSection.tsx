@@ -31,6 +31,13 @@ const SPONSORS: SponsorItem[] = [
     monochromeWhite: false,
   },
   {
+    name: 'ChinqCooper',
+    url: '',
+    logo: '/sponsors/chinqcooper.avif',
+    maxHeight: 36,
+    monochromeWhite: false,
+  },
+  {
     name: 'UrbanCoach',
     url: 'https://www.urbancoach.in/',
     logo: '/sponsors/urbancoach.png',

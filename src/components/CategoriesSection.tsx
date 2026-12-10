@@ -188,7 +188,22 @@ export function CategoriesSection({ onSelectCategory }: CategoriesSectionProps) 
         <div className="sb-category-grid">
           {CATEGORY_CARDS.map((card) => (
             <div className="sb-category-grid-item" key={card.title}>
-              <div className="sb-category-card">
+              {/* The whole card opens the details, not just the "Know more" link. It is a button to
+                  assistive technology too, so Enter and Space work and it is reachable by keyboard. */}
+              <div
+                className="sb-category-card sb-category-card-clickable"
+                role="button"
+                tabIndex={0}
+                aria-haspopup="dialog"
+                aria-label={`Know more about ${card.title}`}
+                onClick={() => setActiveCategory(card)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setActiveCategory(card);
+                  }
+                }}
+              >
                   <div>
                     <div className="sb-icon-badge" style={{ background: card.bg }}>
                       {card.icon}
@@ -220,7 +235,10 @@ export function CategoriesSection({ onSelectCategory }: CategoriesSectionProps) 
                     <div className="sb-category-actions">
                       <Button
                         type="link"
-                        onClick={() => setActiveCategory(card)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setActiveCategory(card);
+                        }}
                         style={{
                           padding: 0,
                           fontWeight: 700,
@@ -235,7 +253,10 @@ export function CategoriesSection({ onSelectCategory }: CategoriesSectionProps) 
                       <Button
                         type="primary"
                         shape="round"
-                        onClick={() => handleChoose(card.title)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          handleChoose(card.title);
+                        }}
                         style={{ background: card.accent, border: 'none', fontWeight: 700 }}
                       >
                         Register

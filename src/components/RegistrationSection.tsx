@@ -448,27 +448,18 @@ export function RegistrationSection({ selectedCategory }: RegistrationSectionPro
 
               <Divider style={{ margin: '20px 0' }} />
 
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 16,
-                }}
-              >
+              <div className="sb-submit-row">
                 <Button
                   type="primary"
                   htmlType="submit"
                   size="large"
                   loading={submitting || redirecting}
                   icon={<CreditCardOutlined />}
+                  className="sb-submit-button"
                   style={{
                     height: 52,
-                    padding: '0 32px',
                     borderRadius: 999,
                     fontWeight: 700,
-                    fontSize: 15.5,
                     background: 'linear-gradient(135deg, #6366f1 0%, #ec4899 100%)',
                     border: 'none',
                     boxShadow: '0 10px 24px rgba(99, 102, 241, 0.3)',

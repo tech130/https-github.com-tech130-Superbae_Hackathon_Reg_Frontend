@@ -45,7 +45,7 @@ export function PrizesSection() {
                 <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', opacity: 0.9 }}>
                   GRAND CASH PRIZE
                 </div>
-                <div className="font-display" style={{ fontSize: 52, fontWeight: 800, lineHeight: 1.1, margin: '8px 0 14px' }}>
+                <div className="font-display" style={{ fontSize: 'clamp(2.25rem, 11vw, 3.25rem)', fontWeight: 800, lineHeight: 1.1, margin: '8px 0 14px' }}>
                   ₹5,000
                 </div>
                 <p style={{ fontSize: 15.5, lineHeight: 1.65, opacity: 0.92, margin: 0 }}>
@@ -54,7 +54,7 @@ export function PrizesSection() {
                 </p>
               </div>
 
-              <div style={{ marginTop: 28 }}>
+              <div style={{ marginTop: 28 }} className="sb-prize-cta">
                 <a href="#register">
                   <Button
                     size="large"
@@ -79,13 +79,7 @@ export function PrizesSection() {
             <Row gutter={[24, 24]} style={{ height: '100%' }}>
               <Col xs={24} sm={12}>
                 <div
-                  style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    borderRadius: 20,
-                    padding: 28,
-                    height: '100%',
-                  }}
+                  className="sb-prize-side-card"
                 >
                   <div className="sb-icon-badge" style={{ background: 'rgba(52, 211, 153, 0.16)' }}>
                     <BadgeCheck size={26} color="#34d399" />
@@ -102,13 +96,7 @@ export function PrizesSection() {
 
               <Col xs={24} sm={12}>
                 <div
-                  style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    borderRadius: 20,
-                    padding: 28,
-                    height: '100%',
-                  }}
+                  className="sb-prize-side-card"
                 >
                   <div className="sb-icon-badge" style={{ background: 'rgba(165, 180, 252, 0.16)' }}>
                     <Sparkles size={26} color="#a5b4fc" />
