@@ -310,18 +310,19 @@ h1, h2, h3, h4, .font-display {
 
 /* Sponsors */
 .sb-sponsors-section {
-  background: linear-gradient(180deg, #0f1021 0%, #13153a 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border-top: 1px solid var(--sb-border);
+  border-bottom: 1px solid var(--sb-border);
   padding: 76px 0 88px;
 }
 
 .sb-sponsors-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 36px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 28px;
   align-items: center;
   justify-items: center;
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -332,7 +333,7 @@ h1, h2, h3, h4, .font-display {
   min-height: 68px;
   padding: 8px 16px;
   text-decoration: none;
-  opacity: 0.86;
+  opacity: 0.92;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
