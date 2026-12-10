@@ -126,6 +126,8 @@ export interface AdminDashboardStats {
 export interface AdminSubmission extends SubmissionPublic {
   google_drive_file_id: string;
   google_drive_file_url: string;
+  /** Signed link straight to this server; works even when Drive never got the file. */
+  download_url?: string;
   retry_count: number;
   created_at: string;
 }

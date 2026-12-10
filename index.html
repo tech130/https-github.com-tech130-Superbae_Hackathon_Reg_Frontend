@@ -14,8 +14,72 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+
+
+    <!-- Google Tag Manager, the same container the shop uses (GTM-MQ7ZHCS8), so the Google Ads and
+         Meta tags configured inside it apply here too. The dataLayer is created straight away so no
+         event is lost, and the container itself is fetched after load so it does not compete with
+         the page's own JavaScript. Local development is skipped. -->
+    <script>
+      (function () {
+        var host = window.location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local')) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = window.gtag || gtag;
+        gtag('js', new Date());
+        function load() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MQ7ZHCS8';
+          document.head.appendChild(s);
+        }
+        if (document.readyState === 'complete') { setTimeout(load, 1); }
+        else { window.addEventListener('load', function () { setTimeout(load, 1); }, { once: true }); }
+      })();
+    </script>
+
+    <!-- Meta Pixel. Loaded in <head> so it is running before the app mounts, which is what Meta
+         recommends for match quality. The id is a public identifier, not a secret.
+         Local development is skipped so test traffic never reaches the dataset. -->
+    <script>
+      (function () {
+        var host = window.location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local')) return;
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window,document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1779269620229025');
+        fbq('track', 'PageView');
+      })();
+    </script>
   </head>
   <body>
+    <!-- Meta Pixel fallback for browsers with JavaScript off. It lives in <body>: an <img> inside
+         <noscript> is not valid in <head>, and a strict HTML parser rejects the whole document. -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-MQ7ZHCS8"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=1779269620229025&ev=PageView&noscript=1"
+    /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

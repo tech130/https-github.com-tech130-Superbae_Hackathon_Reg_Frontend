@@ -2,7 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ConfigProvider } from 'antd';
 import { LandingPage } from './pages/LandingPage';
 import { StatusPage } from './pages/StatusPage';
+import { UploadPage } from './pages/UploadPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { AdminSignupPage } from './pages/admin/AdminSignupPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
 export default function App() {
@@ -21,7 +23,9 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/status" element={<StatusPage />} />
           <Route path="/status/:registrationId" element={<StatusPage />} />
+          <Route path="/upload/:registrationId" element={<UploadPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin/signup" element={<AdminSignupPage />} />
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

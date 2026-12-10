@@ -110,6 +110,12 @@ export function AdminLoginPage() {
               Sign In to Dashboard
             </Button>
           </Form>
+
+          <div style={{ textAlign: 'center', marginTop: 16 }}>
+            <Text type="secondary">
+              Need an admin account? <Link to="/admin/signup">Create one</Link>
+            </Text>
+          </div>
         </Card>
       </div>
     </div>

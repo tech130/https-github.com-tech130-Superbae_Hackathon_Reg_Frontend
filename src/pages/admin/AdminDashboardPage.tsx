@@ -712,7 +712,14 @@ export function AdminDashboardPage() {
                     </Tag>
                     {sub.google_drive_file_url && (
                       <Button size="small" href={sub.google_drive_file_url} target="_blank">
-                        View File
+                        View on Drive
+                      </Button>
+                    )}
+                    {/* Always available: the file is on our server whether or not Drive took
+                        it, so a failed Drive upload must not leave the entry unreachable. */}
+                    {sub.download_url && (
+                      <Button size="small" type="primary" href={sub.download_url} target="_blank">
+                        Download
                       </Button>
                     )}
                   </Space>

@@ -29,6 +29,7 @@ import {
   initiatePaymentForRegistration,
 } from '../services/api';
 import type { RegistrationPublic, RegistrationStatus } from '../types';
+import { trackPurchaseOnce } from '../lib/pixel';
 
 const { Title, Text } = Typography;
 const LAST_REG_STORAGE_KEY = 'superbae_last_registration_id';
@@ -165,6 +166,28 @@ export function StatusPage() {
 
     return () => window.clearTimeout(timer);
   }, [registration, hasFailedUpload, returnedFromRazorpay, isWaitingForEmail, handleLookup]);
+
+  /**
+   * Report the conversion to Meta once the backend has verified the payment.
+   *
+   * Coming back from Razorpay is not proof of payment: the participant can land here with the query
+   * parameters set while the webhook is still in flight, and the status is still PENDING_PAYMENT.
+   * The backend only moves a registration past PENDING_PAYMENT once it has verified the money, so
+   * that transition - or a captured payment record - is the signal. trackPurchaseOnce keeps it to a
+   * single event per registration however many times this page polls or is reopened.
+   */
+  useEffect(() => {
+    if (!registration) return;
+    const verified =
+      registration.registration_status === 'PAYMENT_VERIFIED_UPLOAD_PENDING' ||
+      registration.registration_status === 'CONFIRMED' ||
+      registration.latest_payment?.payment_status === 'CAPTURED';
+    if (!verified) return;
+
+    const key = registration.registration_id || registration.checkout_reference;
+    const paid = Number(registration.latest_payment?.amount);
+    trackPurchaseOnce(key, Number.isFinite(paid) && paid > 0 ? paid : 99);
+  }, [registration]);
 
   const handleRetryPayment = async () => {
     if (!registration) return;

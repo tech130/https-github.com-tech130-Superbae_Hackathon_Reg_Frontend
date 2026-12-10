@@ -117,7 +117,64 @@ export async function fetchRegistrationStatus(
   return data;
 }
 
+export interface SubmissionUploadResponse {
+  message: string;
+  drive_uploaded: boolean;
+  drive_folder_url: string;
+  warning: string;
+  registration: RegistrationPublic;
+}
+
+/** Hand in the creative work after payment, from the link in the confirmation email. */
+export async function uploadSubmissionFile(
+  registrationId: string,
+  file: File,
+  onProgress?: (percent: number) => void
+): Promise<SubmissionUploadResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  const { data } = await publicApi.post<SubmissionUploadResponse>(
+    `/registrations/${encodeURIComponent(registrationId)}/upload/`,
+    formData,
+    {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      // Entries are large; without a progress callback the page looks frozen on a slow connection.
+      timeout: 0,
+      onUploadProgress: (event) => {
+        if (onProgress && event.total) {
+          onProgress(Math.round((event.loaded * 100) / event.total));
+        }
+      },
+    }
+  );
+  return data;
+}
+
 // Admin Endpoints
+export interface AdminSignupPayload {
+  username: string;
+  email?: string;
+  password: string;
+  confirm_password: string;
+  signup_code: string;
+}
+
+/** Whether the backend will accept new administrators at all. */
+export async function fetchAdminSignupEnabled(): Promise<boolean> {
+  const { data } = await publicApi.get<{ enabled: boolean }>('/admin/signup/');
+  return Boolean(data?.enabled);
+}
+
+/** Create a full-access administrator and sign them straight in. */
+export async function adminSignup(payload: AdminSignupPayload): Promise<AdminUser> {
+  const { data } = await publicApi.post<{ token: string; user: AdminUser }>(
+    '/admin/signup/',
+    payload
+  );
+  setAdminToken(data.token);
+  return data.user;
+}
+
 export async function adminLogin(
   username: string,
   password: string

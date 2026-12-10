@@ -6,6 +6,7 @@ import { CategoriesSection } from '../components/CategoriesSection';
 import { PrizesSection } from '../components/PrizesSection';
 import { SponsorsSection } from '../components/SponsorsSection';
 import { RegistrationSection } from '../components/RegistrationSection';
+import { RegistrationModal } from '../components/RegistrationModal';
 import { Footer } from '../components/Footer';
 
 export function LandingPage() {
@@ -15,13 +16,14 @@ export function LandingPage() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <main style={{ flex: 1 }}>
         <HeroSection />
-        <AboutSection />
         <CategoriesSection onSelectCategory={setSelectedCategory} />
+        <AboutSection />
         <PrizesSection />
-        <SponsorsSection />
         <RegistrationSection selectedCategory={selectedCategory} />
+        <SponsorsSection />
       </main>
       <Footer />
+      <RegistrationModal selectedCategory={selectedCategory} />
     </div>
   );
 }

@@ -27,7 +27,7 @@ const CATEGORY_CARDS: Array<{
     description: 'Use words to capture attention and make products appealing.',
     examples: 'Laptop stickers and wall poster copy',
     challenge: 'Write to Convert',
-    deadline: '19/12/2026',
+    deadline: '24/12/2026',
     about:
       'Write to Convert invites participants to use words to capture attention and make products appealing. The challenge is to create advertising copy for laptop stickers and wall posters. Think about who might buy each product and what would appeal to them. Your copy should communicate a clear idea and encourage the reader to take action.',
     rules: [
@@ -49,7 +49,7 @@ const CATEGORY_CARDS: Array<{
     description: 'Turn a real-life problem into a simple, useful mobile experience.',
     examples: 'Figma prototype and mobile screens',
     challenge: 'Design for Everyday Life',
-    deadline: '19/12/2026',
+    deadline: '24/12/2026',
     about:
       'Design for Everyday Life challenges participants to turn a real-life problem into a simple and useful mobile experience. Choose one of the two tasks below. Digital Wardrobe: show a user adding a clothing item and creating or saving an outfit, and an AI recommendation. Daily Life Tracker: show a dashboard for at least five activities, such as sleep, water, expenses, Periods, BMI, Body measurements, and how a user updates one activity and sees its progress.',
     rules: [
@@ -71,7 +71,7 @@ const CATEGORY_CARDS: Array<{
     description: 'Create a persuasive static social media advertisement.',
     examples: '4:5 JPG or PNG advertisement',
     challenge: 'Create to Convert',
-    deadline: '19/12/2026',
+    deadline: '24/12/2026',
     about:
       'Create to Convert challenges participants to develop a static social media advertisement that combines a strong visual idea with clear, persuasive copy. Choose either laptop stickers or wall posters and create an ad for a Facebook or Instagram feed. Consider your audience, what may catch their attention, and why the product would appeal to them.',
     rules: [
@@ -94,7 +94,7 @@ const CATEGORY_CARDS: Array<{
     description: 'Create a short promotional video that brings a product to life.',
     examples: '20-45 second vertical MP4',
     challenge: 'Bring a Product to Life',
-    deadline: '19/12/2026',
+    deadline: '24/12/2026',
     about:
       'Bring a Product to Life invites participants to create a short promotional video for any consumer product. Use a creative idea to capture attention, present the product clearly, and build interest. You may film your own footage, create video graphics or animation, or combine these approaches. Think about your audience and end the video with a suitable call to action.',
     rules: [
@@ -116,7 +116,7 @@ const CATEGORY_CARDS: Array<{
     description: 'Turn an original idea into artwork suitable for display.',
     examples: 'A3 portrait or landscape PNG, JPG or PDF',
     challenge: 'Create Wall Art',
-    deadline: '19/12/2026',
+    deadline: '24/12/2026',
     about:
       'Create Wall Art invites participants to turn an original idea into a piece of artwork suitable for display in a home, office, or personal space. Explore a style that reflects your creativity, such as minimalism, abstract art, typography, nature, or illustration. Consider how the finished design will look when displayed.',
     rules: [
