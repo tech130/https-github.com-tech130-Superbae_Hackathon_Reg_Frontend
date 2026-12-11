@@ -115,7 +115,9 @@ export function RegistrationForm({
 
   const categories = config?.categories || DEFAULT_CATEGORIES;
   const roles = config?.roles || DEFAULT_ROLES;
-  const maxUploadMb = config?.max_upload_size_mb || 25;
+  // Matches the backend default. Only used before /config/ answers; a smaller number here
+  // would reject a file the server would have accepted.
+  const maxUploadMb = config?.max_upload_size_mb || 50;
   const allowedExtensions = useMemo(
     () => config?.allowed_extensions || DEFAULT_ALLOWED_EXTS,
     [config]
