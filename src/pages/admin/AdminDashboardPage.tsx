@@ -23,6 +23,7 @@ import {
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
+  BarChartOutlined,
   CheckCircleOutlined,
   ClockCircleOutlined,
   CloseCircleOutlined,
@@ -37,8 +38,8 @@ import {
   ReloadOutlined,
   SearchOutlined,
   TeamOutlined,
-  WalletOutlined,
 } from '@ant-design/icons';
+import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import {
   adminLogout,
   clearAdminToken,
@@ -84,7 +85,7 @@ export function AdminDashboardPage() {
   const navigate = useNavigate();
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
   const [authChecking, setAuthChecking] = useState(true);
-  const [activeNav, setActiveNav] = useState<'overview' | 'registrations' | 'payments'>('overview');
+  const [activeNav, setActiveNav] = useState<'overview' | 'registrations' | 'analytics'>('overview');
 
   const [stats, setStats] = useState<AdminDashboardStats | null>(null);
   const [registrations, setRegistrations] = useState<AdminRegistration[]>([]);
@@ -376,18 +377,16 @@ export function AdminDashboardPage() {
           selectedKeys={[activeNav]}
           style={{ background: '#090913', borderRight: 0 }}
           onClick={(e) => {
-            const key = e.key as 'overview' | 'registrations' | 'payments';
+            const key = e.key as 'overview' | 'registrations' | 'analytics';
             setActiveNav(key);
-            if (key === 'payments') {
-              setRegStatusFilter('PAYMENT_VERIFIED_UPLOAD_PENDING');
-            } else if (key === 'registrations') {
+            if (key === 'registrations') {
               setRegStatusFilter('');
             }
           }}
           items={[
             { key: 'overview', icon: <DashboardOutlined />, label: 'Overview' },
             { key: 'registrations', icon: <TeamOutlined />, label: 'All Registrations' },
-            { key: 'payments', icon: <WalletOutlined />, label: 'Drive Upload Queue' },
+            { key: 'analytics', icon: <BarChartOutlined />, label: 'Activity Logs & Analytics' },
           ]}
         />
       </Sider>
@@ -418,7 +417,16 @@ export function AdminDashboardPage() {
         </Header>
 
         <Content style={{ padding: 24, background: '#f8fafc' }}>
-          {/* Stats Cards */}
+          {activeNav === 'analytics' ? (
+            <AdminAnalyticsPanel
+              onUnauthorized={() => {
+                clearAdminToken();
+                navigate('/admin/login', { replace: true });
+              }}
+            />
+          ) : (
+            <>
+              {/* Stats Cards */}
           <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
             <Col xs={24} sm={12} lg={6} xl={4}>
               <Card bordered={false} style={{ borderRadius: 14 }}>
@@ -481,7 +489,7 @@ export function AdminDashboardPage() {
                 <Button
                   size="small"
                   onClick={() => {
-                    setActiveNav('payments');
+                    setActiveNav('registrations');
                     setRegStatusFilter('PAYMENT_VERIFIED_UPLOAD_PENDING');
                   }}
                 >
@@ -630,6 +638,8 @@ export function AdminDashboardPage() {
               }}
             />
           </Card>
+            </>
+          )}
         </Content>
       </Layout>
 

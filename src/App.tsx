@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ConfigProvider } from 'antd';
 import { LandingPage } from './pages/LandingPage';
 import { StatusPage } from './pages/StatusPage';
@@ -6,6 +7,15 @@ import { UploadPage } from './pages/UploadPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminSignupPage } from './pages/admin/AdminSignupPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { trackSiteVisit } from './lib/analytics';
+
+function RouteVisitTracker() {
+  const location = useLocation();
+  useEffect(() => {
+    trackSiteVisit(location.pathname);
+  }, [location.pathname]);
+  return null;
+}
 
 export default function App() {
   return (
@@ -19,6 +29,7 @@ export default function App() {
       }}
     >
       <BrowserRouter>
+        <RouteVisitTracker />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/status" element={<StatusPage />} />

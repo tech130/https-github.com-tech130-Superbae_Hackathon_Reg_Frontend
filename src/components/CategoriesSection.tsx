@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Modal } from 'antd';
 import { ArrowRight, Clapperboard, Film, Layout, Megaphone, PenTool } from 'lucide-react';
 import type { HackathonCategory } from '../types';
+import { trackEventRegisterClick } from '../lib/analytics';
 
 interface CategoriesSectionProps {
   onSelectCategory: (category: HackathonCategory) => void;
@@ -165,6 +166,7 @@ export function CategoriesSection({ onSelectCategory }: CategoriesSectionProps) 
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORY_CARDS)[number] | null>(null);
 
   const handleChoose = (category: HackathonCategory) => {
+    trackEventRegisterClick(category);
     onSelectCategory(category);
     const el = document.getElementById('register');
     if (el) {

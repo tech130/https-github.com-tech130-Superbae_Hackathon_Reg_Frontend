@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type {
+  AdminAnalyticsResponse,
   AdminDashboardStats,
   AdminRegistration,
   AdminUser,
@@ -268,3 +269,17 @@ export async function exportAdminRegistrations(
   });
   return data;
 }
+
+export async function fetchAdminAnalytics(params: {
+  page?: number;
+  page_size?: number;
+  activity_type?: string;
+  category?: string;
+  search?: string;
+}): Promise<AdminAnalyticsResponse> {
+  const { data } = await adminApi.get<AdminAnalyticsResponse>('/admin/analytics/', {
+    params,
+  });
+  return data;
+}
+

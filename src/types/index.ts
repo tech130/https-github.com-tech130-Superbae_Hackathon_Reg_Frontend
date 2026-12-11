@@ -172,3 +172,50 @@ export interface PaginatedResponse<T> {
   previous: string | null;
   results: T[];
 }
+
+export interface VisitorStatsWindow {
+  total_visits: number;
+  unique_visitors: number;
+  returning_visitors: number;
+}
+
+export interface EventAnalyticsItem {
+  category: HackathonCategory;
+  form_opened: number;
+  registration_completed: number;
+  completion_rate: number;
+}
+
+export interface SiteActivityLogItem {
+  id: number;
+  activity_type: 'SITE_VISIT' | 'EVENT_REGISTER_CLICK';
+  category: string;
+  visitor_id: string;
+  session_id: string;
+  is_returning_visitor: boolean;
+  path: string;
+  referrer: string;
+  user_agent: string;
+  created_at: string;
+}
+
+export interface AdminAnalyticsResponse {
+  visitors: VisitorStatsWindow & {
+    daily: VisitorStatsWindow;
+    weekly: VisitorStatsWindow;
+    monthly: VisitorStatsWindow;
+  };
+  events: {
+    total_form_opened: number;
+    total_registrations_completed: number;
+    overall_completion_rate: number;
+    breakdown: EventAnalyticsItem[];
+  };
+  logs: {
+    count: number;
+    page: number;
+    page_size: number;
+    results: SiteActivityLogItem[];
+  };
+}
+
